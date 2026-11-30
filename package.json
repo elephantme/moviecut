@@ -1,0 +1,37 @@
+{
+  "name": "moviecut",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MovieCut desktop video editor",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elephantme/moviecut.git"
+  },
+  "main": "dist/electron/main.js",
+  "scripts": {
+    "dev": "npm start",
+    "start": "npm run build && electron .",
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.electron.json && vite build",
+    "package:mac": "npm run build && install-electron && ELECTRON_BUILDER_CACHE=\"${ELECTRON_BUILDER_CACHE:-$PWD/node_modules/.cache/electron-builder}\" electron-builder --mac --publish never"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@ffprobe-installer/ffprobe": "^2.1.2",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "electron": "^45.5.0",
+    "electron-builder": "26.18.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0"
+  }
+}

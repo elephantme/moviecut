@@ -1,0 +1,21 @@
+appId: com.moviecut.desktop
+productName: MovieCut
+directories:
+  output: release
+files:
+  - dist/**/*
+  - package.json
+electronDist: node_modules/electron/dist
+# FFmpeg and FFprobe are spawned directly from their installed package paths.
+asar: false
+npmRebuild: false
+mac:
+  target: dmg
+  category: public.app-category.video
+  icon: public/moviecut-icon.png
+  identity: '-'
+  hardenedRuntime: false
+  notarize: false
+dmg:
+  artifactName: ${productName}-${version}-mac-${arch}.${ext}
+  writeUpdateInfo: false
